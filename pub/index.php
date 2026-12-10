@@ -60,18 +60,6 @@ if (preg_match('#^/(en|nl)(.*)$#', $requestUri, $match)) {
     $_SERVER['REQUEST_URI'] = $requestUri;
 }
 
-if (strstr($requestUri, '/eventbrite') && !empty($_REQUEST['id'])) {
-    $data = (new \MageOsNl\EventbriteExport())->getAttendeesByEventId($_REQUEST['id']);
-    if (isset($_REQUEST['format']) && $_REQUEST['format'] === 'json') {
-        header('Content-Type: application/json');
-        echo json_encode($data, JSON_PRETTY_PRINT);
-        exit;
-    }
-
-    require_once '../templates/eventbrite-export.php';
-    exit;
-}
-
 if (strstr($_SERVER['REQUEST_URI'], '/lid-worden-post') && $_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST)) {
     try {
         (new MembershipSubmit())->execute($_POST);

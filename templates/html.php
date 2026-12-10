@@ -30,14 +30,14 @@ $enUrl = $baseUrl . '/en' . $pathWithoutLanguage;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Canonical and hreflang tags -->
-    <link rel="canonical" href="<?= $canonicalUrl ?>" />
-    <link rel="alternate" hreflang="nl" href="<?= $nlUrl ?>" />
-    <link rel="alternate" hreflang="en" href="<?= $enUrl ?>" />
-    <link rel="alternate" hreflang="x-default" href="<?= $nlUrl ?>" />
+    <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" />
+    <link rel="alternate" hreflang="nl" href="<?= htmlspecialchars($nlUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" />
+    <link rel="alternate" hreflang="en" href="<?= htmlspecialchars($enUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" />
+    <link rel="alternate" hreflang="x-default" href="<?= htmlspecialchars($nlUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" />
 
     <meta property="og:title" content="<?= __('Mage-OS Netherlands') ?>"/>
     <meta property="og:description" content="<?= __('Assocation for the Dutch Magento community') ?>"/>
-    <meta property="og:image" content="<?= $baseUrl ?>/images/mage-os-nl-logo.png"/>
+    <meta property="og:image" content="<?= htmlspecialchars($baseUrl . '/images/mage-os-nl-logo.png', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"/>
     <meta property="og:type" content="website"/>
     <?php if ($isEnglish): ?>
         <meta property="og:locale" content="en_GB"/>
@@ -48,7 +48,7 @@ $enUrl = $baseUrl . '/en' . $pathWithoutLanguage;
     <meta name="twitter:site" content="@mage_os_nl"/>
     <meta name="twitter:title" content="<?= __('Mage-OS Netherlands') ?>"/>
     <meta name="twitter:description" content="<?= __('Assocation for the Dutch Magento community') ?>"/>
-    <meta name="twitter:image" content="<?= $baseUrl ?>/images/mage-os-nl-logo.png"/>
+    <meta name="twitter:image" content="<?= htmlspecialchars($baseUrl . '/images/mage-os-nl-logo.png', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"/>
     <link rel="stylesheet" href="/style.css?v=<?= md5_file(__DIR__.'/../pub/style.css') ?>">
 
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />

@@ -2,8 +2,6 @@
 
 namespace MageOsNl;
 
-use jamiehollern\eventbrite\Eventbrite;
-
 class EventbriteExport
 {
     public function getAttendeesByEventId(string $eventId = '', string $continuationToken = '')
@@ -15,13 +13,13 @@ class EventbriteExport
 
         $endPoint = 'events/' . $eventId . '/attendees/?status=attending';
         if ($continuationToken) {
-            $endPoint .= '&continuation='.$continuationToken;
+            $endPoint .= '&continuation=' . rawurlencode($continuationToken);
         }
 
         $response = $eventbrite->makeRequest('get', $endPoint);
         $data = $response['body'];
 
-        $export = [];
+        $export = ['tickets' => [], 'totals' => []];
         foreach ($data['attendees'] as $attendee) {
             $ticketName = $attendee['ticket_class_name'];
             $email = $attendee['profile']['email'];
